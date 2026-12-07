@@ -622,7 +622,7 @@ export default function App() {
             dailyChartData={dailyChartData} dailyIncomeChartData={dailyIncomeChartData}
             nedaBreakdown={nedaBreakdown} nedaGrandTotal={nedaGrandTotal}
             statsMonthExpenseTx={statsMonthExpenseTx} statsMonthIncomeTx={statsMonthIncomeTx}
-            vpnNewIncomeTx={vpnNewIncomeTx} vpnNewCostTx={vpnNewCostTx} aloMarketMonths={aloMarketMonths}
+            vpnNewIncomeTx={vpnNewIncomeTx} vpnNewCostTx={vpnNewCostTx} aloMarketMonths={aloMarketMonths} tx={tx}
             statsVisibleExpense={statsVisibleExpense} setStatsVisibleExpense={setStatsVisibleExpense}
             statsVisibleIncome={statsVisibleIncome} setStatsVisibleIncome={setStatsVisibleIncome}
             saving={saving} confirmDeleteId={confirmDeleteId} setConfirmDeleteId={setConfirmDeleteId}

@@ -5,6 +5,7 @@ import { toFaDigits, monthInfo } from '../../lib/format';
 import { FieldLabel, selectStyle, subTabStyle, Amount, iconBtn } from '../../lib/ui.jsx';
 import StatsGrid from './StatsGrid';
 import NedaBreakdown from './NedaBreakdown';
+import { StatsSearchBox, StatsSearchResults } from './StatsSearch';
 import TransactionList from '../home/TransactionList';
 
 const DailyChart = lazy(() => import('./DailyChart'));
@@ -59,10 +60,11 @@ export default function StatsView({
   statsTab, setStatsTab, statsYear, setStatsYear, yearOptions,
   statsMonth, setStatsMonth, monthOptions, statsTotal, statsYearly, statsMonthly,
   dailyChartData, dailyIncomeChartData, nedaBreakdown, nedaGrandTotal,
-  statsMonthExpenseTx, statsMonthIncomeTx, vpnNewIncomeTx, vpnNewCostTx, aloMarketMonths,
+  statsMonthExpenseTx, statsMonthIncomeTx, vpnNewIncomeTx, vpnNewCostTx, aloMarketMonths, tx,
   statsVisibleExpense, setStatsVisibleExpense, statsVisibleIncome, setStatsVisibleIncome,
   saving, confirmDeleteId, setConfirmDeleteId, onEdit, onDelete, runningBalanceByTxId,
 }) {
+  const [searchQuery, setSearchQuery] = useState('');
   const statsShown = statsTab === 'total' ? statsTotal : statsTab === 'yearly' ? statsYearly : statsTab === 'monthly' ? statsMonthly : null;
   const vpnNewGross = vpnNewIncomeTx.reduce((s, r) => s + (r.a || 0), 0);
   const aloMarketTotal = aloMarketMonths.reduce((s, g) => s + g.total, 0);
@@ -70,6 +72,13 @@ export default function StatsView({
 
   return (
     <div>
+      <StatsSearchBox query={searchQuery} setQuery={setSearchQuery} />
+      {searchQuery.trim() ? (
+        <StatsSearchResults
+          tx={tx} query={searchQuery} saving={saving}
+          confirmDeleteId={confirmDeleteId} setConfirmDeleteId={setConfirmDeleteId} onEdit={onEdit} onDelete={onDelete}
+        />
+      ) : (<>
       <div style={{ display: 'flex', gap: 4, background: '#fff', border: `1px solid ${COLORS.line}`, padding: 4, borderRadius: 10, marginBottom: 14, flexWrap: 'wrap' }}>
         <button onClick={() => setStatsTab('total')} style={{ ...subTabStyle(statsTab === 'total'), flex: 1 }}>کل</button>
         <button onClick={() => setStatsTab('yearly')} style={{ ...subTabStyle(statsTab === 'yearly'), flex: 1 }}>سالانه</button>
@@ -182,6 +191,7 @@ export default function StatsView({
           ))}
         </div>
       )}
+      </>)}
     </div>
   );
 }
