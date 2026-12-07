@@ -29,7 +29,7 @@ export default function BalanceCards({ latestBalances, onEditBalance }) {
       )}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: 10, marginBottom: 6 }}>
         {ACCOUNTS.map((a) => {
-          const Icon = ACCOUNT_ICON[a];
+          const Icon = ACCOUNT_ICON[a] || Landmark;
           return (
             <div key={a} style={{ background: '#fff', border: `1px solid ${COLORS.line}`, borderRadius: 12, padding: 10, display: 'flex', alignItems: 'center', gap: 9, boxShadow: '0 1px 2px rgba(0,0,0,0.04)' }}>
               <div style={{ width: 34, height: 34, borderRadius: 9, background: ACCOUNT_COLORS[a], color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>

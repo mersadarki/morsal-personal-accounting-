@@ -17,7 +17,7 @@ export default function BalanceFormModal({ balForm, setBalForm, balError, editin
           return (
             <div key={a}>
               <FieldLabel>{isDollar ? `${ACCOUNT_LABELS[a]} (تعداد دلار)` : `${ACCOUNT_LABELS[a]} (هزار تومان — یا مثلاً ۵/۸۰۰)`}</FieldLabel>
-              <input inputMode="decimal" value={balForm[a]} onChange={(e) => setBalForm((f) => ({ ...f, [a]: e.target.value }))} placeholder="0" style={{ ...inputStyle, width: '100%' }} />
+              <input inputMode="decimal" value={balForm[a] || ''} onChange={(e) => setBalForm((f) => ({ ...f, [a]: e.target.value }))} placeholder="0" style={{ ...inputStyle, width: '100%' }} />
               <div style={{ marginBottom: 10 }}>{!isDollar && <AmountPreview value={balForm[a]} />}</div>
             </div>
           );

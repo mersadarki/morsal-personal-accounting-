@@ -3,11 +3,13 @@ import { COLORS } from '../../lib/constants';
 import { primaryBtn, secondaryBtn } from '../../lib/ui.jsx';
 import SettingsSection from './SettingsSection';
 import UpdateSection from './UpdateSection';
+import AccountsSection from './AccountsSection';
 
 export default function SettingsView({
   onDownloadBackup, onRestoreBackup, backupMsg, backupFileRef,
   onExportOwnExpenses, onExportNedaExpenses, onExportDebts, onExportInstallments, onExportAllExcel,
   onFixVpnNewIncome, vpnNewFixMsg,
+  customAccounts, onAddAccount, onRemoveAccount, tx,
   update,
 }) {
   return (
@@ -15,6 +17,11 @@ export default function SettingsView({
       <UpdateSection
         needRefresh={update.needRefresh} checking={update.checking} lastCheck={update.lastCheck}
         lastApplied={update.lastApplied} buildTime={update.buildTime} onCheck={update.checkForUpdate} onApply={update.applyUpdate}
+      />
+
+      <AccountsSection
+        customAccounts={customAccounts} onAdd={onAddAccount} onRemove={onRemoveAccount}
+        txCountByAcc={tx.reduce((m, r) => { m[r.acc] = (m[r.acc] || 0) + 1; return m; }, {})}
       />
 
       <SettingsSection title="پشتیبان‌گیری کامل">

@@ -3,6 +3,7 @@ import { Loader2 } from 'lucide-react';
 import { COLORS, ACCOUNTS } from './lib/constants';
 import { toEnglishDigits, parseMoneyShorthand, monthInfo, uid, isExcludedExpenseTitle, isVpnNewExpenseTitle, isAloMarketTitle, toFaDigits, jalaliToMonthLabel, advanceMonthLabel, nowHM, todayLabel, todayDateShort } from './lib/format';
 import { todayDay, todayJalali, tomorrowJalali } from './lib/jalali';
+import { loadCustomAccounts, saveCustomAccounts, nextAccountColor } from './lib/accounts';
 import { TX_KEY, BAL_KEY, MONTH_KEY, DEBTS_KEY, INSTALLMENTS_KEY, storageGet, storageSet } from './lib/storage';
 import { computeStatsRows } from './lib/stats';
 import { SEED_TX, SEED_BALANCES, SEED_DEBTS, SEED_INSTALLMENTS } from './lib/seed';
@@ -58,6 +59,7 @@ export default function App() {
   const [visibleCount, setVisibleCount] = useState(40);
   const [statsVisibleExpense, setStatsVisibleExpense] = useState(40);
   const [statsVisibleIncome, setStatsVisibleIncome] = useState(40);
+  const [customAccounts, setCustomAccounts] = useState(loadCustomAccounts);
   const [backupMsg, setBackupMsg] = useState('');
   const [vpnNewFixMsg, setVpnNewFixMsg] = useState('');
   const backupFileRef = useRef(null);
@@ -105,6 +107,9 @@ export default function App() {
 
   function persistTx(next) { setTx(next); setSaving(true); storageSet(TX_KEY, JSON.stringify(next)); setSaving(false); }
   function persistBalances(next) { setBalances(next); setSaving(true); storageSet(BAL_KEY, JSON.stringify(next)); setSaving(false); }
+  function persistCustomAccounts(next) { saveCustomAccounts(next); setCustomAccounts(next); }
+  function addCustomAccount(name) { persistCustomAccounts([...customAccounts, { name, color: nextAccountColor(customAccounts) }]); }
+  function removeCustomAccount(name) { persistCustomAccounts(customAccounts.filter((a) => a.name !== name)); }
   function persistMonth(m) { setCurrentMonth(m); storageSet(MONTH_KEY, m); }
   function persistDebts(next) { setDebts(next); storageSet(DEBTS_KEY, JSON.stringify(next)); }
   function persistInstallments(next) { setInstallments(next); storageSet(INSTALLMENTS_KEY, JSON.stringify(next)); }
@@ -382,7 +387,7 @@ export default function App() {
   function openEditBalance(month) {
     const b = balances[month] || {};
     const next = { month };
-    Object.keys(emptyBalForm).forEach((a) => { if (a !== 'month') next[a] = b[a] != null ? String(b[a]) : ''; });
+    ACCOUNTS.forEach((a) => { next[a] = b[a] != null ? String(b[a]) : ''; });
     setBalForm(next); setEditingBalMonth(month); setBalError(''); setShowBalForm(true);
   }
   function submitBalForm(e) {
@@ -390,8 +395,7 @@ export default function App() {
     const month = balForm.month.trim();
     if (!month) { setBalError('ماه را مشخص کنید.'); return; }
     const entry = {};
-    Object.keys(emptyBalForm).forEach((a) => {
-      if (a === 'month') return;
+    ACCOUNTS.forEach((a) => {
       const raw = String(balForm[a] || '').trim();
       // دلار is stored as a plain dollar count, not hezar-toman, so the
       // X/Y "million/thousand toman" shorthand doesn't apply to it.
@@ -533,7 +537,7 @@ export default function App() {
   function handleExportDebts() { exportDebts(debts); }
   function handleExportInstallments() { exportInstallments(installments); }
   function handleExportAllExcel() { exportAllExcel(tx, monthInfo, debts, installments); }
-  function handleDownloadBackup() { downloadBackup(tx, balances, debts, installments, currentMonth); }
+  function handleDownloadBackup() { downloadBackup(tx, balances, debts, installments, currentMonth, customAccounts); }
 
   // One-time fix for a migration bug — see lib/vpnNewFix.js for the full story.
   function handleFixVpnNewIncome() {
@@ -556,6 +560,7 @@ export default function App() {
         if (data.debts) persistDebts(data.debts);
         if (data.installments) persistInstallments(data.installments);
         if (data.currentMonth) persistMonth(data.currentMonth);
+        if (Array.isArray(data.customAccounts)) persistCustomAccounts(data.customAccounts);
         setBackupMsg('بازیابی با موفقیت انجام شد.');
       } catch { setBackupMsg('خطا در خواندن فایل پشتیبان.'); }
     };
@@ -636,6 +641,7 @@ export default function App() {
             onExportOwnExpenses={handleExportOwnExpenses} onExportNedaExpenses={handleExportNedaExpenses}
             onExportDebts={handleExportDebts} onExportInstallments={handleExportInstallments} onExportAllExcel={handleExportAllExcel}
             onFixVpnNewIncome={handleFixVpnNewIncome} vpnNewFixMsg={vpnNewFixMsg}
+            customAccounts={customAccounts} onAddAccount={addCustomAccount} onRemoveAccount={removeCustomAccount} tx={tx}
             update={update}
           />
         )}
