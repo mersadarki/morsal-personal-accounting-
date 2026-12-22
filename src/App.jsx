@@ -409,12 +409,12 @@ export default function App() {
   }
 
   // Always adds its own new row — merging into an existing same-day vpn
-  // entry made the +500 tap look like it did nothing, since the number on
+  // entry made the quick-add tap look like it did nothing, since the number on
   // an already-there row just ticked up instead of a new line appearing.
   function quickAddBalance(account) {
-    adjustBalance(currentMonth, account, 500);
+    adjustBalance(currentMonth, account, 750);
     const dt = todayDay();
-    persistTx([...tx, { t: 'i', m: currentMonth, dt, acc: account, a: 500, ti: '', cat: 'vpn', id: uid(tx), hm: nowHM() }]);
+    persistTx([...tx, { t: 'i', m: currentMonth, dt, acc: account, a: 750, ti: '', cat: 'vpn', id: uid(tx), hm: nowHM() }]);
     setForm((f) => ({ ...f, t: 'i' }));
   }
 

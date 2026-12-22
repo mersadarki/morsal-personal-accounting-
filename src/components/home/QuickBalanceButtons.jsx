@@ -37,7 +37,7 @@ export default function QuickBalanceButtons({ onQuickAdd }) {
         {confirmed === 'ملی' ? <><Check size={13} /> اضافه شد</> : (
           <>
             <Landmark size={14} />
-            <span style={{ fontWeight: 500, fontSize: 11.5 }}>۵۰۰ به</span>
+            <span style={{ fontWeight: 500, fontSize: 11.5 }}>۷۵۰ به</span>
             <span style={{ fontWeight: 800, fontSize: 15 }}>ملی</span>
           </>
         )}
@@ -46,7 +46,7 @@ export default function QuickBalanceButtons({ onQuickAdd }) {
         {confirmed === 'ویپاد' ? <><Check size={13} /> اضافه شد</> : (
           <>
             <Wallet size={14} />
-            <span style={{ fontWeight: 500, fontSize: 11.5 }}>۵۰۰ به</span>
+            <span style={{ fontWeight: 500, fontSize: 11.5 }}>۷۵۰ به</span>
             <span style={{ fontWeight: 800, fontSize: 15 }}>ویپاد</span>
           </>
         )}
